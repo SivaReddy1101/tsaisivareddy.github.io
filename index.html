@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sai Siva Reddy Tadi — Supply Chain Support Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #f9f7f4; --surface: #ffffff;
+      --ink: #1a1814; --ink-muted: #6b6760; --ink-faint: #b5b2ad;
+      --accent: #c9622a; --accent-light: #f5ede6;
+      --border: #e8e5e0; --radius: 12px;
+      --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family:'DM Sans',sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; overflow-x:hidden; }
+
+    /* NAV */
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:100;
+      padding:0 5vw; height:64px;
+      display:flex; align-items:center; justify-content:space-between;
+      background:rgba(249,247,244,0.92); backdrop-filter:blur(14px);
+      border-bottom:1px solid var(--border);
+    }
+    .nav-logo {
+      display:flex; align-items:center; flex-shrink:0;
+      text-decoration:none;
+      font-family:'DM Serif Display',serif;
+      font-size:1.3rem; letter-spacing:-0.02em;
+      color:var(--ink); line-height:1;
+    }
+    .nav-logo span { color:var(--accent); }
+    .nav-links { display:flex; gap:2rem; list-style:none; align-items:center; }
+    .nav-links a {
+      font-size:0.875rem; font-weight:500; color:var(--ink-muted);
+      text-decoration:none; letter-spacing:0.01em;
+      transition:color var(--transition); position:relative; line-height:1;
+    }
+    .nav-links a::after {
+      content:''; position:absolute; bottom:-4px; left:0; right:0;
+      height:1.5px; background:var(--accent);
+      transform:scaleX(0); transition:transform var(--transition);
+    }
+    .nav-links a:hover,.nav-links a.active { color:var(--accent); }
+    .nav-links a.active::after,.nav-links a:hover::after { transform:scaleX(1); }
+
+    /* SECTIONS */
+    section { padding:100px 5vw; }
+    .container { max-width:900px; margin:0 auto; width:100%; }
+    .section-tag {
+      display:inline-block; font-size:0.72rem; font-weight:600;
+      letter-spacing:0.14em; text-transform:uppercase;
+      color:var(--accent); margin-bottom:0.75rem;
+    }
+    h2 {
+      font-family:'DM Serif Display',serif;
+      font-size:clamp(2rem,4vw,2.75rem);
+      letter-spacing:-0.03em; line-height:1.15;
+      color:var(--ink); margin-bottom:1rem;
+    }
+    .divider { width:40px; height:2px; background:var(--accent); margin-bottom:2.5rem; }
+
+    /* HERO */
+    #hero { min-height:100vh; display:flex; align-items:center; padding-top:64px; }
+    .hero-inner {
+      max-width:900px; margin:0 auto; width:100%;
+      display:grid; grid-template-columns:1fr auto; gap:3rem; align-items:center;
+    }
+    .hero-eyebrow {
+      font-size:0.78rem; font-weight:600; letter-spacing:0.14em;
+      text-transform:uppercase; color:var(--accent); margin-bottom:1rem;
+      opacity:0; animation:fadeUp 0.6s 0.1s forwards;
+    }
+    .hero-name {
+      font-family:'DM Serif Display',serif;
+      font-size:clamp(2.5rem,6vw,4.5rem);
+      letter-spacing:-0.04em; line-height:1.05; color:var(--ink);
+      margin-bottom:1.25rem; opacity:0; animation:fadeUp 0.6s 0.2s forwards;
+    }
+    .hero-name em { color:var(--accent); font-style:italic; }
+    .hero-desc {
+      font-size:1.05rem; color:var(--ink-muted); max-width:480px;
+      line-height:1.75; margin-bottom:2rem;
+      opacity:0; animation:fadeUp 0.6s 0.3s forwards;
+    }
+    .hero-ctas { display:flex; gap:1rem; flex-wrap:wrap; opacity:0; animation:fadeUp 0.6s 0.4s forwards; }
+    .btn {
+      display:inline-flex; align-items:center; gap:0.5rem;
+      padding:0.75rem 1.5rem; border-radius:8px;
+      font-size:0.875rem; font-weight:600; text-decoration:none;
+      transition:all var(--transition); cursor:pointer; border:none;
+    }
+    .btn-primary { background:var(--accent); color:#fff; border:2px solid var(--accent); }
+    .btn-primary:hover { background:#b0541f; border-color:#b0541f; transform:translateY(-1px); }
+    .btn-outline { background:transparent; color:var(--ink); border:2px solid var(--border); }
+    .btn-outline:hover { border-color:var(--ink); transform:translateY(-1px); }
+    .hero-avatar {
+      width:200px; height:200px; border-radius:50%;
+      background:var(--accent-light);
+      display:flex; align-items:center; justify-content:center;
+      font-family:'DM Serif Display',serif; font-size:3rem;
+      color:var(--accent); flex-shrink:0;
+      border:3px solid var(--border);
+      opacity:0; animation:fadeIn 0.8s 0.5s forwards;
+      letter-spacing:-0.05em;
+    }
+
+    /* ABOUT */
+    #about { background:var(--surface); }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
+    .about-text p { color:var(--ink-muted); line-height:1.8; margin-bottom:1rem; }
+    .about-details { display:flex; flex-direction:column; gap:1rem; }
+    .detail-card { background:var(--bg); border:1px solid var(--border); border-radius:var(--radius); padding:1.25rem; }
+    .detail-card .label { font-size:0.7rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:0.35rem; }
+    .detail-card .value { font-weight:500; color:var(--ink); font-size:0.95rem; }
+    .detail-card .value a { color:var(--accent); text-decoration:none; }
+
+    /* TIMELINE (shared by experience & education) */
+    .timeline { display:flex; flex-direction:column; gap:0; }
+    .timeline-item {
+      display:grid; grid-template-columns:160px 1fr;
+      gap:2.5rem; padding-bottom:2.5rem; position:relative;
+    }
+    .timeline-item:not(:last-child)::after {
+      content:''; position:absolute;
+      left:160px; top:8px; width:1px; bottom:0;
+      background:var(--border);
+    }
+    .timeline-date {
+      font-size:0.78rem; font-weight:500; color:var(--ink-faint);
+      padding-top:4px; text-align:right;
+      padding-right:1rem; white-space:nowrap;
+    }
+    .timeline-content { padding-left:2rem; border-left:2px solid var(--border); position:relative; }
+    .timeline-content::before {
+      content:''; position:absolute;
+      left:-5px; top:6px; width:8px; height:8px;
+      border-radius:50%; background:var(--accent);
+    }
+    .timeline-role { font-weight:600; font-size:1rem; color:var(--ink); margin-bottom:0.2rem; }
+    .timeline-type {
+      display:inline-block; font-size:0.68rem; font-weight:600;
+      letter-spacing:0.08em; text-transform:uppercase;
+      background:var(--accent-light); color:var(--accent);
+      border-radius:4px; padding:0.15rem 0.5rem;
+      margin-left:0.5rem; vertical-align:middle;
+    }
+    .timeline-company { font-size:0.875rem; color:var(--accent); font-weight:500; margin-bottom:0.75rem; }
+    .timeline-desc { font-size:0.9rem; color:var(--ink-muted); line-height:1.7; }
+    .timeline-desc ul { padding-left:1.2rem; margin-top:0.5rem; }
+    .timeline-desc li { margin-bottom:0.35rem; }
+    .timeline-skills { display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.75rem; }
+    .timeline-skill {
+      font-size:0.72rem; font-weight:500;
+      padding:0.2rem 0.6rem; border-radius:20px;
+      background:var(--bg); border:1px solid var(--border); color:var(--ink-muted);
+      user-select:none; -webkit-user-select:none;
+      cursor:default;
+      transition:background var(--transition), border-color var(--transition), color var(--transition);
+    }
+    .timeline-skill:hover {
+      background:var(--accent-light);
+      border-color:var(--accent);
+      color:var(--accent);
+    }
+
+    /* SKILLS */
+    #skills { background:var(--surface); }
+    .skills-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:1.25rem; }
+    .skill-group {
+      background:var(--bg); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem;
+      transition:border-color var(--transition),transform var(--transition);
+    }
+    .skill-group:hover { border-color:var(--accent); transform:translateY(-2px); }
+    .skill-group-title { font-size:0.72rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent); margin-bottom:1rem; }
+    .skill-tags { display:flex; flex-wrap:wrap; gap:0.5rem; }
+    .skill-tag {
+      font-size:0.8rem; font-weight:500; padding:0.3rem 0.75rem;
+      border-radius:20px; background:var(--surface); border:1px solid var(--border); color:var(--ink-muted);
+      user-select:none; -webkit-user-select:none; cursor:default;
+      transition:background var(--transition), border-color var(--transition), color var(--transition);
+    }
+    .skill-tag:hover {
+      background:var(--accent-light);
+      border-color:var(--accent);
+      color:var(--accent);
+    }
+
+    /* CERTIFICATIONS */
+    .cert-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:1.25rem; }
+    .cert-card {
+      background:var(--bg); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem;
+      transition:border-color var(--transition),transform var(--transition);
+    }
+    .cert-card:hover { border-color:var(--accent); transform:translateY(-2px); }
+    .cert-issuer { font-size:0.7rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:0.5rem; }
+    .cert-name { font-weight:600; font-size:0.95rem; color:var(--ink); margin-bottom:0.4rem; }
+    .cert-date { font-size:0.8rem; color:var(--ink-muted); }
+
+    /* PROJECTS */
+    .projects-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1.5rem; }
+    .project-card {
+      background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:1.75rem;
+      transition:border-color var(--transition),transform var(--transition),box-shadow var(--transition);
+    }
+    .project-card:hover { border-color:var(--accent); transform:translateY(-3px); box-shadow:0 8px 24px rgba(201,98,42,0.1); }
+    .project-icon { width:44px; height:44px; background:var(--accent-light); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.25rem; margin-bottom:1rem; }
+    .project-title { font-weight:700; font-size:1rem; color:var(--ink); margin-bottom:0.25rem; }
+    .project-date { font-size:0.75rem; color:var(--ink-faint); margin-bottom:0.6rem; }
+    .project-desc { font-size:0.875rem; color:var(--ink-muted); line-height:1.65; margin-bottom:1rem; }
+    .project-tags { display:flex; flex-wrap:wrap; gap:0.4rem; }
+    .project-tag {
+      font-size:0.72rem; font-weight:600; padding:0.2rem 0.6rem; border-radius:4px;
+      background:var(--accent-light); color:var(--accent);
+      user-select:none; -webkit-user-select:none; cursor:default;
+      transition:background var(--transition), color var(--transition);
+    }
+    .project-tag:hover { background:var(--accent); color:#fff; }
+
+    /* CONTACT */
+    #contact { background:var(--surface); }
+    .contact-wrapper { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
+    .contact-info p { color:var(--ink-muted); line-height:1.8; margin-bottom:2rem; }
+    .contact-links { display:flex; flex-direction:column; gap:1rem; }
+    .contact-link {
+      display:flex; align-items:center; gap:0.85rem;
+      text-decoration:none; padding:1rem 1.25rem;
+      border:1px solid var(--border); border-radius:var(--radius);
+      transition:all var(--transition); min-width:0; width:100%;
+    }
+    .contact-link:hover { border-color:var(--accent); background:var(--accent-light); }
+    .contact-link .icon { width:36px; height:36px; background:var(--accent-light); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:1rem; flex-shrink:0; }
+    .link-text { min-width:0; overflow:hidden; }
+    .link-text .link-label { font-size:0.7rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-faint); }
+    .link-text .link-value { font-size:0.9rem; font-weight:500; color:var(--ink); word-break:break-word; overflow-wrap:break-word; }
+    .contact-form { display:flex; flex-direction:column; gap:1rem; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .form-group { display:flex; flex-direction:column; gap:0.4rem; }
+    .form-group label { font-size:0.8rem; font-weight:600; color:var(--ink-muted); letter-spacing:0.04em; }
+    .form-group input, .form-group textarea {
+      font-family:'DM Sans',sans-serif; font-size:0.9rem;
+      padding:0.75rem 1rem; border:1px solid var(--border); border-radius:8px;
+      background:var(--bg); color:var(--ink); outline:none;
+      transition:border-color var(--transition); resize:vertical;
+    }
+    .form-group input:focus,.form-group textarea:focus { border-color:var(--accent); }
+    .form-group textarea { min-height:120px; }
+
+    /* FOOTER */
+    footer {
+      padding:2rem 5vw; border-top:1px solid var(--border);
+      display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem;
+    }
+    footer p { font-size:0.825rem; color:var(--ink-faint); }
+    footer a { color:var(--accent); text-decoration:none; }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+    .reveal { opacity:0; transform:translateY(24px); transition:opacity 0.6s ease,transform 0.6s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    /* RESPONSIVE */
+    @media(max-width:700px){
+      .hero-inner{grid-template-columns:1fr} .hero-avatar{display:none}
+      .about-grid,.contact-wrapper{grid-template-columns:1fr;gap:2rem}
+      .form-row{grid-template-columns:1fr}
+      .timeline-item{grid-template-columns:1fr;gap:0.5rem}
+      .timeline-item::after{display:none} .timeline-date{text-align:left;padding-top:0}
+      nav{padding:0 1rem}
+      .nav-logo{font-size:1.1rem;}
+      .nav-links{gap:0.75rem}
+      .nav-links a{font-size:0.75rem}
+      section{padding:70px 1.25rem}
+    }
+    @media(max-width:420px){
+      .nav-links a{font-size:0.7rem}
+      .nav-links{gap:0.5rem}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">SSR<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div>
+      <p class="hero-eyebrow">Supply Chain Support Engineer · Blue Yonder WMS & TMS · 3+ Years</p>
+      <h1 class="hero-name">Sai Siva<br>Reddy <em>Tadi</em></h1>
+      <p class="hero-desc">
+        Supply chain technology professional with 3+ years of hands-on experience supporting
+        enterprise logistics software. Specialised in Blue Yonder WMS & TMS — transportation
+        planning, carrier management, warehouse operations, and system integrations.
+      </p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#contact">Get in Touch</a>
+        <a class="btn btn-outline" href="https://www.linkedin.com/in/sai-siva-reddy/" target="_blank">LinkedIn ↗</a>
+      </div>
+    </div>
+    <div class="hero-avatar">SSR</div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <span class="section-tag reveal">About</span>
+    <h2 class="reveal">A bit about me</h2>
+    <div class="divider reveal"></div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>
+          I'm a supply chain technology professional with 3+ years of hands-on experience
+          supporting enterprise logistics software. I specialise in Blue Yonder WMS and TMS
+          platforms, working across transportation planning, carrier management, load building,
+          track and trace, warehouse operations, and system integrations.
+        </p>
+        <p>
+          Experienced in end-to-end issue resolution — from customer-facing support to system
+          configuration troubleshooting, integration support, and cross-functional collaboration.
+          Previously supported Google's Programmable Search Engine as a vendor resource at
+          Ness Digital Engineering.
+        </p>
+        <p>
+          Fluent in English and Hindi, and passionate about staying current with evolving
+          supply chain and enterprise technologies.
+        </p>
+      </div>
+      <div class="about-details reveal">
+        <div class="detail-card">
+          <div class="label">Current Role</div>
+          <div class="value">Supply Chain Support Engineer · Blue Yonder</div>
+        </div>
+        <div class="detail-card">
+          <div class="label">Location</div>
+          <div class="value">Hyderabad, Telangana, India</div>
+        </div>
+        <div class="detail-card">
+          <div class="label">Email</div>
+          <div class="value"><a href="mailto:tsaisivareddy2000@gmail.com">tsaisivareddy2000@gmail.com</a></div>
+        </div>
+        <div class="detail-card">
+          <div class="label">LinkedIn</div>
+          <div class="value"><a href="https://www.linkedin.com/in/sai-siva-reddy/" target="_blank">linkedin.com/in/sai-siva-reddy</a></div>
+        </div>
+        <div class="detail-card">
+          <div class="label">Languages</div>
+          <div class="value">English · Hindi</div>
+        </div>
+        <div class="detail-card">
+          <div class="label">Status</div>
+          <div class="value">Open to New Opportunities</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <span class="section-tag reveal">Experience</span>
+    <h2 class="reveal">Work History</h2>
+    <div class="divider reveal"></div>
+    <div class="timeline reveal">
+
+      <div class="timeline-item">
+        <div class="timeline-date">Dec 2025 — Present</div>
+        <div class="timeline-content">
+          <div class="timeline-role">Support Engineer 2 <span class="timeline-type">Full-time</span></div>
+          <div class="timeline-company">Blue Yonder Group, Inc. · Hyderabad, Telangana</div>
+          <div class="timeline-desc">
+            <ul>
+              <li>Supporting Blue Yonder WMS in a customer-facing capacity with end-to-end issue resolution.</li>
+              <li>Performing system configuration troubleshooting and integration support across enterprise logistics workflows.</li>
+              <li>Collaborating cross-functionally with engineering, product, and customer success teams.</li>
+              <li>Working across transportation planning, carrier management, load building, track &amp; trace, and warehouse operations.</li>
+            </ul>
+          </div>
+          <div class="timeline-skills">
+            <span class="timeline-skill">Microsoft SQL Server</span>
+            <span class="timeline-skill">SQL</span>
+            <span class="timeline-skill">WMS</span>
+            <span class="timeline-skill">TMS</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">Jan 2025 — Dec 2025</div>
+        <div class="timeline-content">
+          <div class="timeline-role">Technical Support Engineer <span class="timeline-type">Full-time</span></div>
+          <div class="timeline-company">Ness Digital Engineering · Hyderabad, Telangana · Hybrid</div>
+          <div class="timeline-desc">
+            <ul>
+              <li>Provided technical support for Google Programmable Search Engine as a vendor resource.</li>
+              <li>Handled JavaScript, AJAX, and API-related issues in a fast-paced product environment.</li>
+              <li>Diagnosed and resolved complex integration and configuration issues for enterprise clients.</li>
+              <li>Collaborated closely with cross-functional teams to ensure timely resolution.</li>
+            </ul>
+          </div>
+          <div class="timeline-skills">
+            <span class="timeline-skill">JavaScript</span>
+            <span class="timeline-skill">AJAX</span>
+            <span class="timeline-skill">API Support</span>
+            <span class="timeline-skill">Google Search</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">Oct 2022 — Dec 2024</div>
+        <div class="timeline-content">
+          <div class="timeline-role">Application Support Engineer <span class="timeline-type">Full-time</span></div>
+          <div class="timeline-company">Dalhyd Technology Pvt. Ltd. · Hyderabad, Telangana</div>
+          <div class="timeline-desc">
+            <ul>
+              <li>Provided end-to-end application support for Blue Yonder TMS covering transportation planning, carrier management, and load building.</li>
+              <li>Handled track &amp; trace and freight audit workflows, ensuring data accuracy and operational continuity.</li>
+              <li>Managed complex issue resolution and system troubleshooting for enterprise logistics clients.</li>
+              <li>Delivered customer-facing support including go-live assistance and cross-functional collaboration.</li>
+            </ul>
+          </div>
+          <div class="timeline-skills">
+            <span class="timeline-skill">SQL</span>
+            <span class="timeline-skill">Microsoft SQL Server</span>
+            <span class="timeline-skill">Blue Yonder TMS</span>
+            <span class="timeline-skill">Freight Audit</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" style="background:var(--surface)">
+  <div class="container">
+    <span class="section-tag reveal">Education</span>
+    <h2 class="reveal">Academic Background</h2>
+    <div class="divider reveal"></div>
+    <div class="timeline reveal">
+	  <div class="timeline-item">
+        <div class="timeline-date">2024 — 2026</div>
+        <div class="timeline-content">
+		  <div class="timeline-role">Master of Computer Applications (MCA)</div>
+          <div class="timeline-company">Andhra University · Andhra Pradesh</div>
+          <div class="timeline-desc">
+            Currently pursuing a Master of Computer Applications, deepening expertise in
+            software systems, databases, and enterprise technology — alongside active
+            professional experience in supply chain support engineering.
+          </div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Aug 2017 — May 2022</div>
+        <div class="timeline-content">
+          <div class="timeline-role">B.Tech — Computer Science & Engineering</div>
+          <div class="timeline-company">Lovely Professional University · Punjab</div>
+          <div class="timeline-desc">
+            Graduated with a Bachelor of Technology in Computer Science. Built a strong foundation
+            in data structures, networking, databases, and software engineering. Completed projects
+            including a Facebook Demo Website (HTML/CSS) and a Telecom Billing System (C++).
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <span class="section-tag reveal">Skills</span>
+    <h2 class="reveal">What I work with</h2>
+    <div class="divider reveal"></div>
+    <div class="skills-grid reveal">
+      <div class="skill-group">
+        <div class="skill-group-title">Supply Chain & Logistics</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Blue Yonder WMS</span>
+          <span class="skill-tag">Blue Yonder TMS</span>
+          <span class="skill-tag">Transportation Planning</span>
+          <span class="skill-tag">Carrier Management</span>
+          <span class="skill-tag">Load Building</span>
+          <span class="skill-tag">Freight Audit</span>
+          <span class="skill-tag">Track &amp; Trace</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Technical Support</div>
+        <div class="skill-tags">
+          <span class="skill-tag">End-to-End Issue Resolution</span>
+          <span class="skill-tag">Root Cause Analysis</span>
+          <span class="skill-tag">System Configuration</span>
+          <span class="skill-tag">Integration Support</span>
+          <span class="skill-tag">SLA Management</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Programming & Databases</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Microsoft SQL Server</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">AJAX</span>
+          <span class="skill-tag">HTML / CSS</span>
+          <span class="skill-tag">C++</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Tools & Soft Skills</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">Jira</span>
+          <span class="skill-tag">Confluence</span>
+          <span class="skill-tag">Cross-team Collaboration</span>
+          <span class="skill-tag">Documentation</span>
+          <span class="skill-tag">Customer Empathy</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" style="background:var(--surface)">
+  <div class="container">
+    <span class="section-tag reveal">Certifications</span>
+    <h2 class="reveal">Licenses & Credentials</h2>
+    <div class="divider reveal"></div>
+    <div class="cert-grid reveal">
+      <div class="cert-card">
+        <div class="cert-issuer">LinkedIn Learning</div>
+        <div class="cert-name">Querying Microsoft SQL Server 2019</div>
+        <div class="cert-date">Issued May 2026 · Microsoft SQL Server</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-issuer">LinkedIn Learning</div>
+        <div class="cert-name">Git Essential Training</div>
+        <div class="cert-date">Issued Apr 2026 · Git · Version Control</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-issuer">LinkedIn Learning</div>
+        <div class="cert-name">13 Additional Certifications</div>
+        <div class="cert-date">Various — tech, engineering & professional skills</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <span class="section-tag reveal">Projects</span>
+    <h2 class="reveal">Featured Work</h2>
+    <div class="divider reveal"></div>
+    <div class="projects-grid reveal">
+      <div class="project-card">
+        <div class="project-icon">🌐</div>
+        <div class="project-title">Facebook Demo Website</div>
+        <div class="project-date">Feb 2018 — May 2018</div>
+        <div class="project-desc">
+          A Facebook clone built in the second semester of B.Tech using HTML and CSS,
+          developed collaboratively with a group of friends. Focused on UI layout
+          replication and team-based development.
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">HTML</span>
+          <span class="project-tag">CSS</span>
+          <span class="project-tag">Team Project</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-icon">📡</div>
+        <div class="project-title">Telecom Billing System</div>
+        <div class="project-date">Feb 2018 — May 2018</div>
+        <div class="project-desc">
+          A command-line billing system built with C++ that handled customer billing
+          logic, records management, and basic data processing — completed in the
+          second semester of B.Tech.
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">C++</span>
+          <span class="project-tag">Data Management</span>
+          <span class="project-tag">Systems Design</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-icon">💼</div>
+        <div class="project-title">Personal Portfolio Website</div>
+        <div class="project-date">2026</div>
+        <div class="project-desc">
+          Designed and built this personal portfolio to showcase professional experience,
+          education, skills, and projects — featuring smooth animations, a custom logo,
+          and a fully responsive clean layout.
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">HTML</span>
+          <span class="project-tag">CSS</span>
+          <span class="project-tag">JavaScript</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <span class="section-tag reveal">Contact</span>
+    <h2 class="reveal">Let's connect</h2>
+    <div class="divider reveal"></div>
+    <div class="contact-wrapper reveal">
+      <div class="contact-info">
+        <p>
+          Whether it's a new opportunity, a collaboration, or just a chat about technology —
+          I'm always happy to hear from you. Reach out through any of the channels below.
+        </p>
+        <div class="contact-links">
+          <a class="contact-link" href="https://www.linkedin.com/in/sai-siva-reddy/" target="_blank">
+            <div class="icon">💼</div>
+            <div class="link-text">
+              <div class="link-label">LinkedIn</div>
+              <div class="link-value">linkedin.com/in/sai-siva-reddy</div>
+            </div>
+          </a>
+          <a class="contact-link" href="mailto:tsaisivareddy2000@gmail.com">
+            <div class="icon">✉️</div>
+            <div class="link-text">
+              <div class="link-label">Email</div>
+              <div class="link-value">tsaisivareddy2000@gmail.com</div>
+            </div>
+          </a>
+          <a class="contact-link" href="#">
+            <div class="icon">📍</div>
+            <div class="link-text">
+              <div class="link-label">Location</div>
+              <div class="link-value">Hyderabad, Telangana, India</div>
+            </div>
+          </a>
+        </div>
+      </div>
+      <form class="contact-form" id="contactForm" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName" name="firstName" placeholder="John" required />
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" name="lastName" placeholder="Doe" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Your Email</label>
+          <input type="email" id="email" name="email" placeholder="john@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Hi Sai, I'd love to connect about..." required></textarea>
+        </div>
+        <div id="formStatus" style="font-size:0.875rem;min-height:1.4rem;"></div>
+        <button type="submit" id="submitBtn" class="btn btn-primary" style="align-self:flex-start;">Send Message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Sai Siva Reddy Tadi. All rights reserved.</p>
+  <p>Built with HTML · CSS · JS &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/sai-siva-reddy/" target="_blank">LinkedIn ↗</a></p>
+</footer>
+
+<script>
+  // ─── Scroll Reveal ────────────────────────────────────────────────────────
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // ─── Active Nav Highlight ─────────────────────────────────────────────────
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) current = s.id; });
+    navLinks.forEach(a => { a.classList.toggle('active', a.getAttribute('href') === `#${current}`); });
+  });
+
+  // ─── Contact Form → Web3Forms ─────────────────────────────────────────────
+  // 1. Go to https://web3forms.com
+  // 2. Enter tsaisivareddy2000@gmail.com → they email you an access key
+  // 3. Paste it below — safe to expose, it only allows form submissions
+  const WEB3FORMS_KEY = 'd1f2beae-3399-44f9-af8b-bec968f82bf7'; // ← only change this
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    const form   = e.target;
+    const btn    = document.getElementById('submitBtn');
+    const status = document.getElementById('formStatus');
+
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    status.textContent = '';
+    status.style.color = '';
+
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          access_key : WEB3FORMS_KEY,
+          name       : `${document.getElementById('firstName').value.trim()} ${document.getElementById('lastName').value.trim()}`,
+          email      : document.getElementById('email').value.trim(),
+          message    : document.getElementById('message').value.trim(),
+          subject    : 'New message from your portfolio',
+        })
+      });
+
+      const data = await res.json();
+
+      if (data.success) {
+        status.textContent = "✓ Message sent! I'll get back to you soon.";
+        status.style.color = '#2e7d32';
+        btn.textContent = '✓ Sent!';
+        btn.style.background = '#2e7d32';
+        btn.style.borderColor = '#2e7d32';
+        form.reset();
+        setTimeout(() => {
+          btn.textContent = 'Send Message →';
+          btn.style.background = '';
+          btn.style.borderColor = '';
+          btn.disabled = false;
+          status.textContent = '';
+        }, 4000);
+      } else {
+        throw new Error(data.message);
+      }
+    } catch (err) {
+      status.textContent = '✗ Something went wrong. Please email me directly at tsaisivareddy2000@gmail.com';
+      status.style.color = '#c0392b';
+      btn.textContent = 'Send Message →';
+      btn.disabled = false;
+    }
+  }
+</script>
+</body>
+</html>
