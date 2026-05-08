@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sai Siva Reddy Tadi — Supply Chain Support Engineer</title>
+  <meta name="description" content="Supply chain technology professional with 3+ years supporting Blue Yonder WMS & TMS. Based in Hyderabad, India." />
+  <meta property="og:title" content="Sai Siva Reddy Tadi — Supply Chain Support Engineer" />
+  <meta property="og:description" content="Supply chain technology professional with 3+ years supporting Blue Yonder WMS & TMS. Based in Hyderabad, India." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sivareddy1101.github.io" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Sai Siva Reddy Tadi — Supply Chain Support Engineer" />
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -30,7 +37,7 @@
       text-decoration:none;
       font-family:'DM Serif Display',serif;
       font-size:1.3rem; letter-spacing:-0.02em;
-      color:var(--ink); line-height:1;
+      color:var(--ink); line-height:1; z-index:101;
     }
     .nav-logo span { color:var(--accent); }
     .nav-links { display:flex; gap:2rem; list-style:none; align-items:center; }
@@ -46,6 +53,58 @@
     }
     .nav-links a:hover,.nav-links a.active { color:var(--accent); }
     .nav-links a.active::after,.nav-links a:hover::after { transform:scaleX(1); }
+
+    /* HAMBURGER BUTTON */
+    .hamburger {
+      display:none; flex-direction:column; justify-content:center;
+      gap:5px; background:none; border:none; cursor:pointer;
+      padding:4px; z-index:101;
+    }
+    .hamburger span {
+      display:block; width:24px; height:2px;
+      background:var(--ink); border-radius:2px;
+      transition:all var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity:0; transform:scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+
+    /* MOBILE FULL-SCREEN MENU */
+    .mobile-menu {
+      display:none;
+      position:fixed; inset:0; z-index:99;
+      background:#f9f7f4;
+      flex-direction:column; align-items:flex-start; justify-content:flex-start;
+      padding:80px 10vw 2rem;
+      gap:0;
+      opacity:0; pointer-events:none;
+      transition:opacity 0.25s ease;
+      overflow-y:auto;
+    }
+    .mobile-menu.open { opacity:1; pointer-events:all; }
+    .mobile-menu a {
+      font-family:'DM Serif Display',serif;
+      font-size:1.6rem; letter-spacing:-0.03em;
+      color:var(--ink); text-decoration:none;
+      padding:0.6rem 0;
+      border-bottom:1px solid var(--border);
+      width:100%;
+      transition:color var(--transition), padding-left var(--transition);
+      display:block;
+    }
+    .mobile-menu a:first-child { border-top:none; }
+    .mobile-menu a:hover { color:var(--accent); padding-left:0.5rem; }
+    .mobile-menu-footer {
+      margin-top:1.5rem;
+      font-size:0.8rem; color:var(--ink-faint);
+    }
+    .mobile-menu-footer span { color:var(--accent); }
+
+    @media(max-width:700px){
+      .nav-links { display:none; }
+      .hamburger { display:flex; }
+      .mobile-menu { display:flex; }
+    }
 
     /* SECTIONS */
     section { padding:100px 5vw; }
@@ -266,42 +325,59 @@
     /* RESPONSIVE */
     @media(max-width:700px){
       .hero-inner{grid-template-columns:1fr} .hero-avatar{display:none}
+      #hero { padding-top:120px; min-height:auto; }
       .about-grid,.contact-wrapper{grid-template-columns:1fr;gap:2rem}
       .form-row{grid-template-columns:1fr}
       .timeline-item{grid-template-columns:1fr;gap:0.5rem}
       .timeline-item::after{display:none} .timeline-date{text-align:left;padding-top:0}
       nav{padding:0 1rem}
-      .nav-logo{font-size:1.1rem;}
-      .nav-links{gap:0.75rem}
-      .nav-links a{font-size:0.75rem}
-      section{padding:70px 1.25rem}
+      section:not(#hero){padding:50px 1.25rem}
     }
     @media(max-width:420px){
-      .nav-links a{font-size:0.7rem}
-      .nav-links{gap:0.5rem}
+      nav{padding:0 0.75rem}
+      section:not(#hero){padding:40px 1rem}
     }
   </style>
 </head>
 <body>
 
 <!-- NAV -->
-<nav>
-  <a class="nav-logo" href="#hero">SSR<span>.</span></a>
-  <ul class="nav-links">
+<nav aria-label="Main navigation">
+  <a class="nav-logo" href="#hero" aria-label="SSR – Sai Siva Reddy Tadi, go to top">SSR<span aria-hidden="true">.</span></a>
+  <ul class="nav-links" role="list" aria-label="Site sections">
     <li><a href="#about">About</a></li>
     <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
+  <button class="hamburger" id="hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+    <span aria-hidden="true"></span>
+    <span aria-hidden="true"></span>
+    <span aria-hidden="true"></span>
+  </button>
 </nav>
 
+<!-- MOBILE MENU OVERLAY -->
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true">
+  <a href="#about"         onclick="closeMenu()">About</a>
+  <a href="#experience"    onclick="closeMenu()">Experience</a>
+  <a href="#education"     onclick="closeMenu()">Education</a>
+  <a href="#skills"        onclick="closeMenu()">Skills</a>
+  <a href="#projects"      onclick="closeMenu()">Projects</a>
+  <a href="#contact"       onclick="closeMenu()">Contact</a>
+  <div class="mobile-menu-footer" aria-hidden="true">SSR<span>.</span> — Sai Siva Reddy Tadi</div>
+</div>
+
+<main id="main-content">
+
 <!-- HERO -->
-<section id="hero">
+<section id="hero" aria-labelledby="hero-heading">
   <div class="hero-inner">
     <div>
       <p class="hero-eyebrow">Supply Chain Support Engineer · Blue Yonder WMS & TMS · 3+ Years</p>
-      <h1 class="hero-name">Sai Siva<br>Reddy <em>Tadi</em></h1>
+      <h1 class="hero-name" id="hero-heading">Sai Siva<br>Reddy <em>Tadi</em></h1>
       <p class="hero-desc">
         Supply chain technology professional with 3+ years of hands-on experience supporting
         enterprise logistics software. Specialised in Blue Yonder WMS & TMS — transportation
@@ -309,18 +385,18 @@
       </p>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="#contact">Get in Touch</a>
-        <a class="btn btn-outline" href="https://www.linkedin.com/in/sai-siva-reddy/" target="_blank">LinkedIn ↗</a>
+        <a class="btn btn-outline" href="https://www.linkedin.com/in/sai-siva-reddy/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       </div>
     </div>
-    <div class="hero-avatar">SSR</div>
+    <div class="hero-avatar" aria-hidden="true">SSR</div>
   </div>
 </section>
 
 <!-- ABOUT -->
-<section id="about">
+<section id="about" aria-labelledby="about-heading">
   <div class="container">
     <span class="section-tag reveal">About</span>
-    <h2 class="reveal">A bit about me</h2>
+    <h2 class="reveal" id="about-heading">A bit about me</h2>
     <div class="divider reveal"></div>
     <div class="about-grid">
       <div class="about-text reveal">
@@ -356,7 +432,7 @@
         </div>
         <div class="detail-card">
           <div class="label">LinkedIn</div>
-          <div class="value"><a href="https://www.linkedin.com/in/sai-siva-reddy/" target="_blank">linkedin.com/in/sai-siva-reddy</a></div>
+          <div class="value"><a href="https://www.linkedin.com/in/sai-siva-reddy/" target="_blank" rel="noopener noreferrer">linkedin.com/in/sai-siva-reddy</a></div>
         </div>
         <div class="detail-card">
           <div class="label">Languages</div>
@@ -372,10 +448,10 @@
 </section>
 
 <!-- EXPERIENCE -->
-<section id="experience">
+<section id="experience" aria-labelledby="experience-heading">
   <div class="container">
     <span class="section-tag reveal">Experience</span>
-    <h2 class="reveal">Work History</h2>
+    <h2 class="reveal" id="experience-heading">Work History</h2>
     <div class="divider reveal"></div>
     <div class="timeline reveal">
 
@@ -450,16 +526,16 @@
 </section>
 
 <!-- EDUCATION -->
-<section id="education" style="background:var(--surface)">
+<section id="education" style="background:var(--surface)" aria-labelledby="education-heading">
   <div class="container">
     <span class="section-tag reveal">Education</span>
-    <h2 class="reveal">Academic Background</h2>
+    <h2 class="reveal" id="education-heading">Academic Background</h2>
     <div class="divider reveal"></div>
     <div class="timeline reveal">
-	  <div class="timeline-item">
+      <div class="timeline-item">
         <div class="timeline-date">2024 — 2026</div>
         <div class="timeline-content">
-		  <div class="timeline-role">Master of Computer Applications (MCA)</div>
+          <div class="timeline-role">Master of Computer Applications (MCA)</div>
           <div class="timeline-company">Andhra University · Andhra Pradesh</div>
           <div class="timeline-desc">
             Currently pursuing a Master of Computer Applications, deepening expertise in
@@ -485,10 +561,10 @@
 </section>
 
 <!-- SKILLS -->
-<section id="skills">
+<section id="skills" aria-labelledby="skills-heading">
   <div class="container">
     <span class="section-tag reveal">Skills</span>
-    <h2 class="reveal">What I work with</h2>
+    <h2 class="reveal" id="skills-heading">What I work with</h2>
     <div class="divider reveal"></div>
     <div class="skills-grid reveal">
       <div class="skill-group">
@@ -540,10 +616,10 @@
 </section>
 
 <!-- CERTIFICATIONS -->
-<section id="certifications" style="background:var(--surface)">
+<section id="certifications" style="background:var(--surface)" aria-labelledby="cert-heading">
   <div class="container">
     <span class="section-tag reveal">Certifications</span>
-    <h2 class="reveal">Licenses & Credentials</h2>
+    <h2 class="reveal" id="cert-heading">Licenses & Credentials</h2>
     <div class="divider reveal"></div>
     <div class="cert-grid reveal">
       <div class="cert-card">
@@ -566,10 +642,10 @@
 </section>
 
 <!-- PROJECTS -->
-<section id="projects">
+<section id="projects" aria-labelledby="projects-heading">
   <div class="container">
     <span class="section-tag reveal">Projects</span>
-    <h2 class="reveal">Featured Work</h2>
+    <h2 class="reveal" id="projects-heading">Featured Work</h2>
     <div class="divider reveal"></div>
     <div class="projects-grid reveal">
       <div class="project-card">
@@ -622,10 +698,10 @@
 </section>
 
 <!-- CONTACT -->
-<section id="contact">
+<section id="contact" aria-labelledby="contact-heading">
   <div class="container">
     <span class="section-tag reveal">Contact</span>
-    <h2 class="reveal">Let's connect</h2>
+    <h2 class="reveal" id="contact-heading">Let's connect</h2>
     <div class="divider reveal"></div>
     <div class="contact-wrapper reveal">
       <div class="contact-info">
@@ -634,7 +710,7 @@
           I'm always happy to hear from you. Reach out through any of the channels below.
         </p>
         <div class="contact-links">
-          <a class="contact-link" href="https://www.linkedin.com/in/sai-siva-reddy/" target="_blank">
+          <a class="contact-link" href="https://www.linkedin.com/in/sai-siva-reddy/" target="_blank" rel="noopener noreferrer">
             <div class="icon">💼</div>
             <div class="link-text">
               <div class="link-label">LinkedIn</div>
@@ -648,16 +724,16 @@
               <div class="link-value">tsaisivareddy2000@gmail.com</div>
             </div>
           </a>
-          <a class="contact-link" href="#">
+          <div class="contact-link" style="cursor:default;">
             <div class="icon">📍</div>
             <div class="link-text">
               <div class="link-label">Location</div>
               <div class="link-value">Hyderabad, Telangana, India</div>
             </div>
-          </a>
+          </div>
         </div>
       </div>
-      <form class="contact-form" id="contactForm" onsubmit="handleSubmit(event)">
+      <form class="contact-form" id="contactForm" onsubmit="handleSubmit(event)" aria-label="Contact form">
         <div class="form-row">
           <div class="form-group">
             <label for="firstName">First Name</label>
@@ -683,13 +759,35 @@
   </div>
 </section>
 
+</main>
+
 <!-- FOOTER -->
-<footer>
+<footer role="contentinfo">
   <p>© 2026 Sai Siva Reddy Tadi. All rights reserved.</p>
-  <p>Built with HTML · CSS · JS &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/sai-siva-reddy/" target="_blank">LinkedIn ↗</a></p>
+  <p>Built with HTML · CSS · JS &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/sai-siva-reddy/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></p>
 </footer>
 
 <script>
+  // ─── Hamburger Menu ───────────────────────────────────────────────────────
+  const hamburger  = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    hamburger.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', isOpen);
+    hamburger.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+    mobileMenu.setAttribute('aria-hidden', !isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+  function closeMenu() {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+    hamburger.setAttribute('aria-label', 'Open navigation menu');
+    mobileMenu.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
   // ─── Scroll Reveal ────────────────────────────────────────────────────────
   const revealEls = document.querySelectorAll('.reveal');
   const observer = new IntersectionObserver((entries) => {
@@ -710,9 +808,8 @@
 
   // ─── Contact Form → Web3Forms ─────────────────────────────────────────────
   // 1. Go to https://web3forms.com
-  // 2. Enter tsaisivareddy2000@gmail.com → they email you an access key
-  // 3. Paste it below — safe to expose, it only allows form submissions
-  const WEB3FORMS_KEY = 'd1f2beae-3399-44f9-af8b-bec968f82bf7'; // ← only change this
+  // 2. Paste it below — safe to expose, it only allows form submissions
+  const WEB3FORMS_KEY = 'd1f2beae-3399-44f9-af8b-bec968f82bf7';
 
   async function handleSubmit(e) {
     e.preventDefault();
